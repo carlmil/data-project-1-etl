@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="470" viewBox="0 0 1240 470" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <rect width="1240" height="470" fill="#ffffff"/>
+
+  <text x="620" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#111827">Palmer Penguins ETL pipeline: architecture</text>
+
+  <!-- Container boundary -->
+  <rect x="215" y="55" width="740" height="320" rx="14" fill="#eef4fb" stroke="#4b6584" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="585" y="80" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f3a5f">Docker container: etl-pipeline:0.1.0</text>
+  <text x="585" y="98" text-anchor="middle" font-size="12" fill="#4b5563">python:3.13-slim · pandas · runs as user app · python -m etl_pipeline</text>
+
+  <!-- Host input -->
+  <rect x="20" y="140" width="165" height="150" rx="8" fill="#fff7e6" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="102" y="168" text-anchor="middle" font-size="15" font-weight="bold" fill="#111827">Sample input</text>
+  <text x="102" y="192" text-anchor="middle" font-size="12" fill="#111827" font-family="Menlo, monospace">data/penguins.csv</text>
+  <text x="102" y="212" text-anchor="middle" font-size="12" fill="#374151">CSV, 344 rows,</text>
+  <text x="102" y="228" text-anchor="middle" font-size="12" fill="#374151">8 columns</text>
+  <text x="102" y="254" text-anchor="middle" font-size="11" fill="#6b7280">mounted read-only at</text>
+  <text x="102" y="270" text-anchor="middle" font-size="11" fill="#6b7280" font-family="Menlo, monospace">/app/data</text>
+  <text x="102" y="312" text-anchor="middle" font-size="12" font-style="italic" fill="#6b7280">Host directory</text>
+
+  <!-- Extract -->
+  <rect x="255" y="125" width="160" height="180" rx="8" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="335" y="152" text-anchor="middle" font-size="16" font-weight="bold" fill="#111827">Extract</text>
+  <text x="335" y="170" text-anchor="middle" font-size="11" fill="#6b7280" font-family="Menlo, monospace">extract.py</text>
+  <text x="335" y="198" text-anchor="middle" font-size="12" fill="#374151">read CSV as text</text>
+  <text x="335" y="216" text-anchor="middle" font-size="12" fill="#374151">check file exists</text>
+  <text x="335" y="234" text-anchor="middle" font-size="12" fill="#374151">check the 8</text>
+  <text x="335" y="250" text-anchor="middle" font-size="12" fill="#374151">expected columns</text>
+
+  <!-- Transform -->
+  <rect x="490" y="125" width="210" height="180" rx="8" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="595" y="152" text-anchor="middle" font-size="16" font-weight="bold" fill="#111827">Transform</text>
+  <text x="595" y="170" text-anchor="middle" font-size="11" fill="#6b7280" font-family="Menlo, monospace">transform.py</text>
+  <text x="505" y="196" font-size="12" fill="#374151">1. trim text, NA → missing</text>
+  <text x="505" y="213" font-size="12" fill="#374151">2. drop duplicate rows</text>
+  <text x="505" y="230" font-size="12" fill="#374151">3. parse numbers and year</text>
+  <text x="505" y="247" font-size="12" fill="#374151">4. reject bad body mass</text>
+  <text x="505" y="264" font-size="12" fill="#374151">5. add body_mass_kg</text>
+  <text x="505" y="281" font-size="12" fill="#374151">6. average kg by species</text>
+  <text x="520" y="296" font-size="12" fill="#374151">and island</text>
+
+  <!-- Load -->
+  <rect x="790" y="125" width="140" height="180" rx="8" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="860" y="152" text-anchor="middle" font-size="16" font-weight="bold" fill="#111827">Load</text>
+  <text x="860" y="170" text-anchor="middle" font-size="11" fill="#6b7280" font-family="Menlo, monospace">load.py</text>
+  <text x="860" y="198" text-anchor="middle" font-size="12" fill="#374151">write 3 CSV files</text>
+  <text x="860" y="216" text-anchor="middle" font-size="12" fill="#374151">write run metrics</text>
+  <text x="860" y="232" text-anchor="middle" font-size="12" fill="#374151">(JSON)</text>
+
+  <!-- Host output -->
+  <rect x="1025" y="125" width="200" height="180" rx="8" fill="#e9f7ef" stroke="#2f855a" stroke-width="1.5"/>
+  <text x="1125" y="152" text-anchor="middle" font-size="15" font-weight="bold" fill="#111827">Saved output</text>
+  <text x="1125" y="170" text-anchor="middle" font-size="11" fill="#6b7280" font-family="Menlo, monospace">output/</text>
+  <text x="1037" y="196" font-size="11" fill="#111827" font-family="Menlo, monospace">mass_by_species_</text>
+  <text x="1037" y="210" font-size="11" fill="#111827" font-family="Menlo, monospace">   island.csv</text>
+  <text x="1037" y="230" font-size="11" fill="#111827" font-family="Menlo, monospace">penguins_clean.csv</text>
+  <text x="1037" y="250" font-size="11" fill="#111827" font-family="Menlo, monospace">penguins_rejected.csv</text>
+  <text x="1037" y="270" font-size="11" fill="#111827" font-family="Menlo, monospace">run_metrics.json</text>
+  <text x="1125" y="294" text-anchor="middle" font-size="11" fill="#6b7280">mounted at /app/output</text>
+  <text x="1125" y="327" text-anchor="middle" font-size="12" font-style="italic" fill="#6b7280">Host directory:</text>
+  <text x="1125" y="343" text-anchor="middle" font-size="12" font-style="italic" fill="#6b7280">persists after the</text>
+  <text x="1125" y="359" text-anchor="middle" font-size="12" font-style="italic" fill="#6b7280">container exits</text>
+
+  <!-- Arrows -->
+  <line x1="185" y1="215" x2="253" y2="215" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="235" y="207" text-anchor="middle" font-size="11" fill="#1f2937">CSV</text>
+
+  <line x1="415" y1="215" x2="488" y2="215" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="452" y="193" text-anchor="middle" font-size="11" fill="#1f2937">raw rows</text>
+  <text x="452" y="207" text-anchor="middle" font-size="11" fill="#1f2937">(DataFrame)</text>
+
+  <line x1="700" y1="215" x2="788" y2="215" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="745" y="179" text-anchor="middle" font-size="11" fill="#1f2937">clean, rejected,</text>
+  <text x="745" y="193" text-anchor="middle" font-size="11" fill="#1f2937">summary</text>
+  <text x="745" y="207" text-anchor="middle" font-size="11" fill="#1f2937">(DataFrames)</text>
+
+  <line x1="930" y1="215" x2="1023" y2="215" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="990" y="193" text-anchor="middle" font-size="11" fill="#1f2937">CSV +</text>
+  <text x="990" y="207" text-anchor="middle" font-size="11" fill="#1f2937">JSON</text>
+
+  <!-- Orchestrator -->
+  <rect x="490" y="325" width="210" height="36" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="595" y="341" text-anchor="middle" font-size="12" fill="#374151">pipeline.py: runs E → T → L,</text>
+  <text x="595" y="355" text-anchor="middle" font-size="12" fill="#374151">counts records, times the run</text>
+
+  <!-- Footer -->
+  <text x="620" y="408" text-anchor="middle" font-size="12" fill="#374151" font-family="Menlo, monospace">docker run --rm -v "$PWD/data:/app/data:ro" -v "$PWD/output:/app/output" etl-pipeline:0.1.0</text>
+  <text x="620" y="432" text-anchor="middle" font-size="12" fill="#6b7280">No external services, network access or credentials at run time. The tests run in the same image (entrypoint pytest).</text>
+</svg>

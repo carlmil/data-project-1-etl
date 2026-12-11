@@ -1,0 +1,13 @@
+.git
+.gitignore
+.venv
+**/__pycache__
+.pytest_cache
+.env
+.DS_Store
+output
+assets
+README.md
+LICENSE
+Dockerfile
+.dockerignore
